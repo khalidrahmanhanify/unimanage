@@ -7,7 +7,7 @@ between the two. There is no other server.
 
 ![UniManage in use: signing in, taking attendance, entering marks, adding a student and recording a payment](docs/unimanage-demo.webp)
 
-The same recording as a video in full quality: [unimanage-demo.mp4](docs/unimanage-demo.mp4) (97 seconds, no sound).
+[Download this recording as a video](docs/unimanage-demo.mp4?raw=true) in full quality (MP4, 97 seconds, 8 MB, no sound).
 Every person and number in it is invented.
 
 ## Pictures
