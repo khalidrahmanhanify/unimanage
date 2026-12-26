@@ -5,10 +5,10 @@ One app for a university: students, teachers, departments, courses, classes, att
 The pages are made with React. The data is in an Oracle database, and Oracle REST Data Services (ORDS) carries it
 between the two. There is no other server.
 
-![UniManage in use: signing in, taking attendance, entering marks, adding a student and recording a payment](docs/unimanage-demo.webp)
+https://github.com/user-attachments/assets/f9e94428-4cb9-4b1d-a389-45039cabe0a8
 
-[Download this recording as a video](docs/unimanage-demo.mp4?raw=true) in full quality (MP4, 97 seconds, 8 MB, no sound).
-Every person and number in it is invented.
+Every person and number in this tour is invented. If you see no player here,
+[download the video](docs/unimanage-demo.mp4?raw=true) instead (MP4, 8 MB).
 
 ## Pictures
 
