@@ -1,0 +1,41 @@
+{
+  "name": "university-managment-system",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "start": "node scripts/start.mjs",
+    "dev": "vite",
+    "build": "vite build",
+    "lint": "oxlint",
+    "test": "node --test \"src/**/*.test.js\"",
+    "preview": "vite preview",
+    "db:setup": "node scripts/oracle-setup.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/fraunces": "^6.0.0",
+    "@fontsource-variable/inter": "^6.0.0",
+    "@tanstack/react-query": "^5.108.10",
+    "cmdk": "^1.1.1",
+    "lucide-react": "^1.77.0",
+    "motion": "^15.0.0",
+    "overlayscrollbars": "^2.17.1",
+    "overlayscrollbars-react": "^0.5.8",
+    "radix-ui": "^1.9.1",
+    "react": "^19.3.1",
+    "react-day-picker": "^10.0.3",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.6",
+    "recharts": "^3.11.3",
+    "sonner": "^2.0.8"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.1.2",
+    "oxlint": "^1.90.0",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.3.6"
+  }
+}

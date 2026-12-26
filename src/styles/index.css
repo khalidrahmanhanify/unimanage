@@ -1,0 +1,378 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/fraunces/full.css';
+@import 'react-day-picker/style.css';
+@import 'overlayscrollbars/overlayscrollbars.css';
+
+@theme static {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, 'Segoe UI', sans-serif;
+  --font-display: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
+
+  /* leaf: the one brand colour. 700 is the green of headings, brand is the green of filled buttons. */
+  --color-leaf-50: #f2f8ed;
+  --color-leaf-100: #e3f0d9;
+  --color-leaf-200: #c6e0b4;
+  --color-leaf-300: #9bc97f;
+  --color-leaf-400: #63a53c;
+  --color-leaf-500: #418d22;
+  --color-leaf-600: #2e7918;
+  --color-leaf-700: #256614;
+  --color-leaf-800: #1c5010;
+  --color-brand: #2e7918;
+  --color-brand-press: #256614;
+
+  /* Data colours: charts, dots and the squares of the register. Both sets were checked for colour-blind
+     readers in the order lib/colors.js hands them out, so check again before changing one. */
+  --color-leaf: #2e7918;
+  --color-sprout: #7cb518;
+  --color-rose: #e0516a;
+  --color-apricot: #ee8a3c;
+  --color-sun: #e9a51c;
+  --color-sky: #4f86e8;
+  --color-plum: #b0559f;
+  --color-teal: #1f9d92;
+  --color-link: #0b6fb8;
+
+  /* tones: a tint, the text on it and its edge */
+  --color-amber-soft: #fdf3dc;
+  --color-amber-deep: #8a5a00;
+  --color-amber-edge: #f3dca4;
+  --color-rose-soft: #fdecef;
+  --color-rose-deep: #b3283f;
+  --color-rose-edge: #f6c5cd;
+  --color-sky-soft: #eaf1fd;
+  --color-sky-deep: #285fc4;
+  --color-sky-edge: #c8dafa;
+  --color-plum-soft: #f7ebf5;
+  --color-plum-deep: #8a3a7b;
+  --color-plum-edge: #e8c9e2;
+
+  /* neutrals: warm, never pure grey */
+  --color-card: #ffffff;
+  --color-lifted: #ffffff;
+  --color-mist: #f5f5f2;
+  --color-fog: #eeeeea;
+  --color-line: #e5e4df;
+  --color-edge: #cfcdc7;
+  --color-edge-2: #a9a69f;
+  --color-grip: #d5d4cf;
+  --color-ink: #2b2a28;
+  --color-ink-2: #5d5a57;
+  --color-ink-3: #8b8884;
+  --color-note: #2b2a28;
+
+  --shadow-card: 0 1px 2px rgb(60 52 44 / 0.04), 0 3px 10px rgb(60 52 44 / 0.035);
+  --shadow-lift: 0 2px 4px rgb(60 52 44 / 0.05), 0 12px 28px rgb(60 52 44 / 0.1);
+  --shadow-pop: 0 4px 10px rgb(40 34 28 / 0.08), 0 24px 60px rgb(40 34 28 / 0.2);
+
+  --animate-shimmer: shimmer 1.6s linear infinite;
+  @keyframes shimmer {
+    from { background-position: 200% 0; }
+    to { background-position: -200% 0; }
+  }
+  --animate-pop-in: pop-in 0.18s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+  @keyframes pop-in {
+    from { opacity: 0; transform: translateY(-4px) scale(0.97); }
+    to { opacity: 1; transform: none; }
+  }
+  /* A row that was just saved. */
+  --animate-fresh: fresh 2.8s ease-out;
+  @keyframes fresh {
+    0%, 35% { background-color: var(--color-leaf-100); }
+    100% { background-color: transparent; }
+  }
+}
+
+/* The same green at night: surfaces turn dark, text and tints trade places. Paper stays white. */
+@media screen {
+  [data-theme='dark'] {
+    color-scheme: dark;
+    --color-leaf-50: #202c1a;
+    --color-leaf-100: #28381f;
+    --color-leaf-200: #3c5a2e;
+    --color-leaf-300: #55823f;
+    --color-leaf-400: #6fae4b;
+    --color-leaf-500: #6fae4b;
+    --color-leaf-600: #86c465;
+    --color-leaf-700: #a9d690;
+    --color-leaf-800: #c4e5b1;
+    --color-brand: #37831f;
+    --color-brand-press: #2f721a;
+    --color-leaf: #37831f;
+    --color-sprout: #91ab1c;
+    --color-rose: #d44e70;
+    --color-apricot: #e18118;
+    --color-sun: #c69133;
+    --color-sky: #5286d7;
+    --color-plum: #9f5196;
+    --color-teal: #26a8a0;
+    --color-link: #7fb9ea;
+    --color-amber-soft: #332a14;
+    --color-amber-deep: #eec878;
+    --color-amber-edge: #54441f;
+    --color-rose-soft: #3a2024;
+    --color-rose-deep: #f3a3b0;
+    --color-rose-edge: #5f3138;
+    --color-sky-soft: #1d283c;
+    --color-sky-deep: #a6c4f7;
+    --color-sky-edge: #314465;
+    --color-plum-soft: #34202f;
+    --color-plum-deep: #e2aad6;
+    --color-plum-edge: #56354e;
+    --color-card: #1e221b;
+    --color-lifted: #353b30;
+    --color-mist: #141712;
+    --color-fog: #282d24;
+    --color-line: #30352b;
+    --color-edge: #464c3f;
+    --color-edge-2: #666d5c;
+    --color-grip: #4a5043;
+    --color-ink: #edece6;
+    --color-ink-2: #b9b6ae;
+    --color-ink-3: #8f8c84;
+    --color-note: #3b4235;
+    --shadow-card: 0 0 0 1px rgb(255 255 255 / 0.035), 0 1px 3px rgb(0 0 0 / 0.3);
+    --shadow-lift: 0 0 0 1px rgb(255 255 255 / 0.05), 0 12px 30px rgb(0 0 0 / 0.45);
+    --shadow-pop: 0 0 0 1px rgb(255 255 255 / 0.05), 0 24px 60px rgb(0 0 0 / 0.6);
+  }
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+    background: var(--color-card);
+    -webkit-font-smoothing: antialiased;
+    font-feature-settings: 'cv11', 'ss03';
+  }
+  body { min-height: 100dvh; font-size: 14px; line-height: 1.5; }
+  button, input, textarea { font: inherit; color: inherit; }
+  /* An iPhone zooms into a field with smaller text. */
+  @media (pointer: coarse) { input, textarea { font-size: 16px; } }
+  button { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible { outline: 2px solid var(--color-leaf-500); outline-offset: 2px; border-radius: 6px; }
+  ::selection { background: var(--color-leaf-200); }
+  ::placeholder { color: var(--color-ink-3); opacity: 1; }
+  /* Only for what still scrolls natively, such as phones and long text boxes. */
+  * { scrollbar-width: thin; scrollbar-color: var(--color-grip) transparent; }
+}
+
+@layer components {
+  /* The serif that carries names, titles and the big numbers. */
+  .display {
+    font-family: var(--font-display);
+    font-variation-settings: 'SOFT' 40, 'WONK' 0;
+    font-optical-sizing: auto;
+    font-weight: 650;
+    letter-spacing: -0.012em;
+    line-height: 1.12;
+  }
+  .num { font-variant-numeric: tabular-nums; }
+
+  .skeleton {
+    border-radius: 8px;
+    background: linear-gradient(90deg, var(--color-fog) 25%, var(--color-mist) 37%, var(--color-fog) 63%);
+    background-size: 400% 100%;
+    animation: var(--animate-shimmer);
+  }
+
+  .field {
+    width: 100%;
+    height: 40px;
+    padding: 0 12px;
+    border: 1px solid var(--color-edge);
+    border-radius: 10px;
+    background: var(--color-card);
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  textarea.field { display: block; height: auto; padding: 9px 12px; resize: vertical; }
+  .field:hover { border-color: var(--color-edge-2); }
+  .field:focus, .field[data-state='open'] {
+    outline: none;
+    border-color: var(--color-leaf-500);
+    box-shadow: 0 0 0 3px rgb(65 141 34 / 0.18);
+  }
+  .field[aria-invalid='true'] { border-color: var(--color-rose); }
+  .field[aria-invalid='true']:focus { box-shadow: 0 0 0 3px rgb(224 81 106 / 0.18); }
+  .field:disabled, .field[data-disabled] { background: var(--color-mist); border-color: var(--color-line); color: var(--color-ink-3); }
+
+  /* The round search boxes on top of tables. */
+  .search {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 36px;
+    padding: 0 14px;
+    border: 1px solid var(--color-line);
+    border-radius: 999px;
+    background: var(--color-card);
+    font-size: 13.5px;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .search:hover { border-color: var(--color-edge); }
+  .search:focus-within { border-color: var(--color-leaf-500); box-shadow: 0 0 0 3px rgb(65 141 34 / 0.18); }
+  .search input { width: 100%; min-width: 0; background: transparent; outline: none; }
+  .search input::-webkit-search-cancel-button { display: none; }
+
+  /* Floating surfaces: menus, selects, popovers. */
+  .popover {
+    z-index: 60;
+    background: var(--color-card);
+    border: 1px solid var(--color-line);
+    border-radius: 14px;
+    box-shadow: var(--shadow-lift);
+    animation: var(--animate-pop-in);
+    transform-origin: var(--radix-popper-transform-origin);
+  }
+  .menu-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    border-radius: 9px;
+    font-size: 14px;
+    cursor: pointer;
+    user-select: none;
+    outline: none;
+  }
+  .menu-item[data-highlighted], .menu-item[data-selected='true'] { background: var(--color-leaf-50); color: var(--color-leaf-700); }
+  /* Radix writes data-disabled="", cmdk writes "true" or "false". */
+  .menu-item[data-disabled=''], .menu-item[data-disabled='true'] { opacity: 0.45; cursor: not-allowed; }
+  .menu-item.is-danger { color: var(--color-rose); }
+  .menu-item.is-danger[data-highlighted] { background: var(--color-rose-soft); color: var(--color-rose-deep); }
+
+  /* Data tables. */
+  .table { width: 100%; border-collapse: separate; border-spacing: 0; }
+  .table th {
+    padding: 10px 14px;
+    background: var(--color-mist);
+    color: var(--color-ink-2);
+    font-size: 13px;
+    font-weight: 600;
+    text-align: left;
+    white-space: nowrap;
+  }
+  .table th:first-child { border-radius: 10px 0 0 10px; }
+  .table th:last-child { border-radius: 0 10px 10px 0; }
+  .table td { padding: 12px 14px; border-bottom: 1px solid var(--color-line); vertical-align: middle; }
+  .table tr:last-child td { border-bottom: 0; }
+  .table .right { text-align: right; }
+  /* A narrow screen scrolls the table sideways instead of breaking names and dates apart. */
+  @media (width < 64rem) { .table { white-space: nowrap; } }
+
+  .link { color: var(--color-link); }
+  .link:hover { text-decoration: underline; }
+}
+
+/* React Day Picker in the colours of the app. */
+.rdp-root {
+  --rdp-accent-color: var(--color-leaf-600);
+  --rdp-accent-background-color: var(--color-leaf-100);
+  --rdp-day-height: 38px;
+  --rdp-day-width: 38px;
+  --rdp-day_button-height: 36px;
+  --rdp-day_button-width: 36px;
+  --rdp-day_button-border-radius: 10px;
+  --rdp-selected-border: 0;
+  --rdp-today-color: var(--color-leaf-600);
+  --rdp-nav_button-height: 32px;
+  --rdp-nav_button-width: 32px;
+  --rdp-nav-height: 40px;
+  --rdp-outside-opacity: 0.4;
+  --rdp-animation_duration: 0.22s;
+  font-size: 13.5px;
+}
+/* The days fill the popover, so their edges line up with the box above them. */
+.rdp-root .rdp-months, .rdp-root .rdp-month, .rdp-root .rdp-month_grid { width: 100%; max-width: none; }
+.rdp-root .rdp-day_button { margin-inline: auto; }
+.rdp-root .rdp-month_caption { align-items: center; padding-left: 8px; font-family: var(--font-display); font-weight: 650; font-size: 16px; color: var(--color-leaf-700); }
+.rdp-root .rdp-dropdowns { gap: 6px; margin-left: -8px; font-family: var(--font-sans); }
+.rdp-root .rdp-weekday { color: var(--color-ink-3); font-weight: 500; }
+.rdp-root .rdp-day_button { transition: background-color 0.12s; }
+.rdp-root .rdp-day_button:hover:not([disabled]) { background: var(--color-leaf-50); }
+.rdp-root .rdp-today .rdp-day_button { font-weight: 700; }
+.rdp-root .rdp-selected { font-size: inherit; }
+.rdp-root .rdp-selected .rdp-day_button { background: var(--color-brand); color: #fff; }
+.rdp-root .rdp-button_previous, .rdp-root .rdp-button_next { border-radius: 999px; }
+.rdp-root .rdp-button_previous:hover, .rdp-root .rdp-button_next:hover { background: var(--color-fog); }
+.rdp-root .rdp-chevron { width: 18px; height: 18px; fill: var(--color-leaf-600); }
+.rdp-root .has-dot { position: relative; }
+.rdp-root .has-dot::after {
+  content: '';
+  position: absolute;
+  bottom: 5px;
+  left: calc(50% - 2px);
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--color-apricot);
+  pointer-events: none;
+}
+.rdp-root .has-dot.rdp-selected::after { background: #fff; }
+
+/* OverlayScrollbars: thin, on top of the content, gone when nothing scrolls. */
+.os-theme-leaf {
+  --os-size: 11px;
+  --os-padding-perpendicular: 3px;
+  --os-padding-axis: 4px;
+  --os-track-border-radius: 99px;
+  --os-handle-border-radius: 99px;
+  --os-handle-bg: var(--color-grip);
+  --os-handle-bg-hover: var(--color-edge-2);
+  --os-handle-bg-active: var(--color-ink-3);
+  --os-handle-min-size: 40px;
+  --os-handle-interactive-area-offset: 4px;
+}
+
+/* cmdk: the headings of the search results. */
+[cmdk-group-heading] { padding: 8px 10px 4px; font-size: 12px; font-weight: 600; color: var(--color-ink-3); }
+
+/* Recharts: no focus rectangle after a click on a chart. The keyboard keeps it. */
+.recharts-wrapper *:focus:not(:focus-visible) { outline: none; }
+.recharts-surface { overflow: visible; }
+
+/* Sonner */
+[data-sonner-toaster] [data-sonner-toast] { border-radius: 14px; font-family: var(--font-sans); }
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton, .popover { animation: none; }
+}
+
+/*
+ * On paper: an open sheet (.print-area) alone, or else the whole page without buttons, closed tabs
+ * and the menus of the rows. Nothing around them is a window or a scroll area then, so nothing is
+ * cut off. In a layer, !important also wins over the scrollbars' own.
+ */
+@page { margin: 14mm; }
+@layer base {
+  @media print {
+    .no-print, .search, [aria-haspopup='menu'], .os-scrollbar, [data-sonner-toaster],
+    [role='tab'][aria-selected='false'], .table:has(th .sr-only) :is(th, td):last-child,
+    :has(.print-area) > :not(.print-area, :has(.print-area)) { display: none !important; }
+    body { print-color-adjust: exact; }
+    .shadow-card:not(:has(table, ul)), tr, li { break-inside: avoid; }
+    :has(.print-area), :has(main), main, [data-overlayscrollbars-viewport] {
+      display: block !important;
+      position: static !important;
+      max-width: none !important;
+      height: auto !important;
+      min-height: 0 !important;
+      max-height: none !important;
+      padding: 0 !important;
+      overflow: visible !important;
+      transform: none !important;
+      background: none !important;
+      box-shadow: none !important;
+    }
+    [data-overlayscrollbars] { height: auto !important; overflow: visible !important; }
+    .print-area { border: 0 !important; padding: 0 !important; }
+    /* A list is as wide as the paper, without the card around it. */
+    .shadow-card:has(.table) { box-shadow: none !important; }
+    :has(> .table) { padding-inline: 0 !important; }
+    .table :is(th, td) { padding-inline: 8px !important; }
+    /* Edge leaves the text of a button out where it repeats a heading on the next page. */
+    .table th button { display: contents !important; }
+    .table th svg { display: none !important; }
+  }
+}
